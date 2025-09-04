@@ -5,6 +5,7 @@
  */
 
 import { ai } from '@/ai/genkit';
+import { googleAI } from '@genkit-ai/googleai';
 import { z } from 'zod';
 
 const ChatInputSchema = z.object({
@@ -33,10 +34,9 @@ const chatFlow = ai.defineFlow(
   },
   async (input) => {
     const { message, history } = input;
-    const model = ai.model('gemini-2.5-flash');
 
     const result = await ai.generate({
-      model,
+      model: googleAI.model('gemini-2.5-flash'),
       history,
       prompt: message,
     });
