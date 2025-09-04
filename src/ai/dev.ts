@@ -1,5 +1,4 @@
 import { config } from 'dotenv';
 config();
 
-import '@/ai/flows/generate-poem-from-photo.ts';
-import '@/ai/flows/select-poem-style.ts';
+import '@/ai/flows/chat';
